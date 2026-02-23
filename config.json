@@ -1,0 +1,16 @@
+{
+  "prefix": "!",
+  "rates": {
+    "messageCredits": 0.2,
+    "voiceCreditsPerMinute": 0.6,
+    "inviteCredits": 4
+  },
+  "messageCooldown": 0,
+  "crToInr": 0.003,
+  "colors": {
+    "primary": "#5865F2",
+    "success": "#57F287",
+    "warning": "#FEE75C",
+    "error": "#ED4245"
+  }
+}

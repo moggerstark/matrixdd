@@ -1,0 +1,29 @@
+{
+  "name": "nodejs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@keyv/sqlite": "^4.0.6",
+    "@napi-rs/canvas": "^0.1.82",
+    "@types/node": "^22.13.11",
+    "@vitalets/google-translate-api": "^9.2.1",
+    "axios": "^1.13.2",
+    "better-sqlite3": "^12.4.6",
+    "canvas": "^3.2.1",
+    "discord.js": "^14.25.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "keyv": "^5.5.5",
+    "passport": "^0.7.0",
+    "passport-discord": "^0.1.4",
+    "ws": "^8.18.3"
+  }
+}

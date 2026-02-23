@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Withdrawal - MRX Credits</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0d0d1f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .card {
+            background: rgba(26, 26, 62, 0.95);
+            border-radius: 24px;
+            padding: 40px 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                        0 0 0 1px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #00d9ff 0%, #00ffa3 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .user-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .user-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 217, 255, 0.5);
+        }
+
+        .user-info h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .status-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 24px;
+        }
+
+        .status-icon.loading {
+            background: rgba(0, 217, 255, 0.15);
+        }
+
+        .status-icon.success {
+            background: rgba(0, 255, 163, 0.15);
+        }
+
+        .status-icon.error {
+            background: rgba(255, 107, 107, 0.15);
+        }
+
+        .status-icon.warning {
+            background: rgba(255, 193, 7, 0.15);
+        }
+
+        .status-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(0, 217, 255, 0.3);
+            border-top-color: #00d9ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #00d9ff 0%, #00ffa3 100%);
+            border: none;
+            border-radius: 12px;
+            color: #0f0f23;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .verify-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 217, 255, 0.4);
+        }
+
+        .verify-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .vpn-warning {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .vpn-warning.show {
+            display: block;
+        }
+
+        .vpn-warning h4 {
+            color: #ff6b6b;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vpn-warning p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+        }
+
+        .ip-info {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .ip-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .ip-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .ip-info-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .ip-info-value {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .success-animation {
+            animation: successPulse 0.5s ease;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .error-state .card {
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .success-state .card {
+            border: 1px solid rgba(0, 255, 163, 0.3);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <div class="card">
+            <div class="logo">
+                <div class="logo-icon">🔐</div>
+                <h1>Verify Withdrawal</h1>
+            </div>
+
+            <div class="user-card" id="userCard">
+                <img class="user-avatar" id="userAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
+                <div class="user-info">
+                    <h3 id="userName">Loading...</h3>
+                    <p id="userId">Loading...</p>
+                </div>
+            </div>
+
+            <div class="status-card" id="statusCard">
+                <div class="status-icon loading" id="statusIcon">
+                    <div class="spinner" id="loadingSpinner"></div>
+                    <span id="statusEmoji" class="hidden">⏳</span>
+                </div>
+                <p class="status-text" id="statusText">Checking your connection...</p>
+            </div>
+
+            <div class="vpn-warning" id="vpnWarning">
+                <h4>🛡️ VPN/Proxy Detected</h4>
+                <p>For security reasons, you cannot verify while using a VPN or proxy. Please disable it and refresh the page to continue.</p>
+            </div>
+
+            <div class="ip-info" id="ipInfo">
+                <div class="ip-info-row">
+                    <span class="ip-info-label">IP Address</span>
+                    <span class="ip-info-value" id="ipAddress">Loading...</span>
+                </div>
+                <div class="ip-info-row">
+                    <span class="ip-info-label">Location</span>
+                    <span class="ip-info-value" id="ipLocation">Loading...</span>
+                </div>
+                <div class="ip-info-row">
+                    <span class="ip-info-label">ISP</span>
+                    <span class="ip-info-value" id="ipIsp">Loading...</span>
+                </div>
+            </div>
+
+            <button class="verify-btn" id="verifyBtn" disabled>
+                <span id="btnText">Checking...</span>
+            </button>
+
+            <p class="footer-text">
+                Verification is valid for 24 hours
+            </p>
+        </div>
+    </div>
+
+    <script src="/verify.js"></script>
+</body>
+</html>
